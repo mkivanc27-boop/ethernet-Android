@@ -1,60 +1,37 @@
-<?xml version="1.0" encoding="utf-8"?>
-<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app2="http://schemas.android.com/apk/res-auto">
-
-    <net.kdt.pojavlaunch.prefs.BackButtonPreference/>
-
-    <PreferenceCategory android:title="@string/preference_category_video" >
-        <Preference
-            android:title="@string/mcl_setting_title_renderer_settings"
-            android:summary="@string/mcl_setting_title_renderer_subtitle"
-            android:icon="@drawable/ic_setting_engine"
-            android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceRendererSettingsFragment"
-            />
-
-        <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="false"
-            android:key="ignoreNotch"
-            android:summary="@string/mcl_setting_subtitle_ignore_notch"
-            android:title="@string/mcl_setting_title_ignore_notch"
-            android:icon="@drawable/ic_setting_hide_notch"
-            />
-
-        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference
-            android:key="resolutionRatio"
-            android:summary="@string/mcl_setting_subtitle_resolution_scaler"
-            android:title="@string/mcl_setting_title_resolution_scaler"
-            app2:showSeekBarValue="true"
-            app2:selectable="false"
-            app2:min="@integer/resolution_seekbar_min"
-            app2:seekBarIncrement="@integer/resolution_seekbar_increment"
-            android:icon="@drawable/ic_setting_screen_resolution"
-            />
-
-        <SwitchPreference
-            android:title="@string/preference_sustained_performance_title"
-            android:summary="@string/preference_sustained_performance_description"
-            android:key="sustainedPerformance"
-            android:defaultValue="false"
-            />
-
-        <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="false"
-            android:key="alternate_surface"
-            android:summary="@string/mcl_setting_subtitle_use_surface_view"
-            android:title="@string/mcl_setting_title_use_surface_view"
-            />
-        <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="false"
-            android:key="force_vsync"
-            android:summary="@string/preference_force_vsync_description"
-            android:title="@string/preference_force_vsync_title"
-            />
-        <androidx.preference.SwitchPreferenceCompat
-            android:defaultValue="true"
-            android:key="vsync_in_zink"
-            android:summary="@string/preference_vsync_in_zink_description"
-            android:title="@string/preference_vsync_in_zink_title"
-            />
+<?xml version='1.0' encoding='utf-8'?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app2="http://schemas.android.com/apk/res-auto">
+    <net.kdt.pojavlaunch.prefs.BackButtonPreference />
+    <PreferenceCategory android:title="@string/preference_category_video">
+        <Preference android:title="@string/mcl_setting_title_renderer_settings" android:summary="@string/mcl_setting_title_renderer_subtitle" android:icon="@drawable/ic_setting_engine" android:fragment="net.kdt.pojavlaunch.prefs.screens.LauncherPreferenceRendererSettingsFragment" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="ignoreNotch" android:summary="@string/mcl_setting_subtitle_ignore_notch" android:title="@string/mcl_setting_title_ignore_notch" android:icon="@drawable/ic_setting_hide_notch" />
+        <net.kdt.pojavlaunch.prefs.CustomSeekBarPreference android:key="resolutionRatio" android:summary="@string/mcl_setting_subtitle_resolution_scaler" android:title="@string/mcl_setting_title_resolution_scaler" app2:showSeekBarValue="true" app2:selectable="false" app2:min="@integer/resolution_seekbar_min" app2:seekBarIncrement="@integer/resolution_seekbar_increment" android:icon="@drawable/ic_setting_screen_resolution" />
+        <SwitchPreference android:title="@string/preference_sustained_performance_title" android:summary="@string/preference_sustained_performance_description" android:key="sustainedPerformance" android:defaultValue="false" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="alternate_surface" android:summary="@string/mcl_setting_subtitle_use_surface_view" android:title="@string/mcl_setting_title_use_surface_view" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="force_vsync" android:summary="@string/preference_force_vsync_description" android:title="@string/preference_force_vsync_title" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="true" android:key="vsync_in_zink" android:summary="@string/preference_vsync_in_zink_description" android:title="@string/preference_vsync_in_zink_title" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_cat_performance">
+        <androidx.preference.ListPreference android:key="quickProfile" android:title="@string/pref_quick_profile_title" android:summary="@string/pref_quick_profile_desc" android:dialogTitle="@string/pref_quick_profile_title" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="true" android:key="autoOptimizeGame" android:summary="@string/preference_auto_optimize_game_desc" android:title="@string/preference_auto_optimize_game_title" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="aggressiveFps" android:summary="@string/preference_aggressive_fps_desc" android:title="@string/preference_aggressive_fps_title" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="true" android:key="fastStartup" android:summary="@string/preference_fast_startup_desc" android:title="@string/preference_fast_startup_title" />
+        <Preference android:key="reapply_game_options" android:summary="@string/preference_reapply_options_desc" android:title="@string/preference_reapply_options_title" />
+        <Preference android:key="install_optimization_mods" android:summary="@string/preference_install_opt_mods_desc" android:title="@string/preference_install_opt_mods_title" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_cat_pvp">
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="pvpMode" android:summary="@string/preference_pvp_mode_desc" android:title="@string/preference_pvp_mode_title" />
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="cpvpMode" android:summary="@string/preference_cpvp_mode_desc" android:title="@string/preference_cpvp_mode_title" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_cat_network">
+        <androidx.preference.SwitchPreferenceCompat android:defaultValue="true" android:key="networkBoost" android:summary="@string/preference_network_boost_desc" android:title="@string/preference_network_boost_title" />
+        <androidx.preference.EditTextPreference android:key="quickJoinServer" android:defaultValue="" android:dialogTitle="@string/preference_quick_join_title" android:summary="@string/preference_quick_join_desc" android:title="@string/preference_quick_join_title" />
+        <androidx.preference.EditTextPreference android:key="favoriteServers" android:defaultValue="" android:dialogTitle="@string/preference_favorite_servers_title" android:summary="@string/preference_favorite_servers_desc" android:title="@string/preference_favorite_servers_title" />
+        <androidx.preference.ListPreference android:key="pickFavoriteServer" android:dialogTitle="@string/preference_pick_favorite_title" android:summary="@string/preference_pick_favorite_desc" android:title="@string/preference_pick_favorite_title" />
+        <Preference android:key="ping_favorites" android:title="@string/ping_favorites_title" android:summary="@string/ping_favorites_desc" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/pref_cat_tools">
+        <Preference android:key="restore_game_options" android:title="@string/restore_options_title" android:summary="@string/restore_options_desc" />
+        <Preference android:key="cleanup_game_folder" android:title="@string/cleanup_title" android:summary="@string/cleanup_desc" />
+        <Preference android:key="device_report" android:title="@string/device_report_title" android:summary="@string/device_report_desc" />
     </PreferenceCategory>
 </PreferenceScreen>

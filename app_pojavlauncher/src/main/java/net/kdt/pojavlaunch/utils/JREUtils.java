@@ -406,6 +406,31 @@ public class JREUtils {
             userArgs.add("-javaagent:"+new File(Tools.DIR_DATA,"arc_dns_injector/arc_dns_injector.jar").getAbsolutePath()+"=23.95.137.176");
         }
 
+        if(LauncherPreferences.PREF_PVP_MODE || LauncherPreferences.PREF_CPVP_MODE) {
+            // Later flags win: shorter GC pauses (less stutter mid-fight) and no slow IPv6 lookups
+            // Crystal fights spawn many entities/particles per second, so the pause target is tighter
+            userArgs.add(LauncherPreferences.PREF_CPVP_MODE ? "-XX:MaxGCPauseMillis=15" : "-XX:MaxGCPauseMillis=25");
+            userArgs.add("-Djava.net.preferIPv4Stack=true");
+        }
+
+        if(LauncherPreferences.PREF_FAST_STARTUP) {
+            // Faster load: do not verify the bytecode of Minecraft and mod classes (thousands of classes
+            // are loaded at start). The class sharing archive of the runtime stays on.
+            userArgs.add("-XX:+IgnoreUnrecognizedVMOptions");
+            userArgs.add("-XX:-BytecodeVerificationRemote");
+            userArgs.add("-Xshare:auto");
+        }
+
+        if(LauncherPreferences.PREF_AGGRESSIVE_FPS) {
+            // Maximum FPS mode: fewer JIT threads so the render thread keeps the fast cores,
+            // no perf-data file I/O, and duplicate strings are merged to save heap.
+            // IgnoreUnrecognizedVMOptions keeps older Java runtimes from refusing to start.
+            userArgs.add("-XX:+IgnoreUnrecognizedVMOptions");
+            userArgs.add("-XX:CICompilerCount=2");
+            userArgs.add("-XX:-UsePerfData");
+            userArgs.add("-XX:+UseStringDeduplication");
+        }
+
         userArgs.addAll(JVMArgs);
         activity.runOnUiThread(() -> Toast.makeText(activity, activity.getString(R.string.autoram_info_msg,LauncherPreferences.PREF_RAM_ALLOCATION), Toast.LENGTH_SHORT).show());
         System.out.println(JVMArgs);

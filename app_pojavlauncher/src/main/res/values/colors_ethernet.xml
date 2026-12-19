@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ethernet_icon_bg">#0B1020</color>
+    <color name="ethernet_accent">#22D3EE</color>
+    <color name="ethernet_accent_light">#67E8F9</color>
+</resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_name">Amethyst</string>
+    <string name="app_name">EthernetLauncher</string>
     <!-- Action bar part -->
     <!-- Languages list part -->
     <!-- Login strings -->
@@ -14,7 +14,7 @@
     <!-- AlertDialog title -->
     <string name="alerttitle_installmod">Bir mod yükleyicisi seç</string>
     <!-- Error messages -->
-    <string name="error_fatal">Amethyst beklenmedik bir sebepten dolayı çöktü</string>
+    <string name="error_fatal">EthernetLauncher beklenmedik bir sebepten dolayı çöktü</string>
     <string name="error_no_version">Sürüm yok!</string>
     <string name="error_show_more">Daha fazla göster</string>
     <string name="error_show_less">Daha az göster</string>
@@ -208,7 +208,7 @@
     <string name="arc_capes_title">Cosmetica Pelerinleri</string>
     <string name="arc_capes_desc">Cosmetica\'nın (eskiden Arc olarak biliniyordu) Pelerinlerini etkinleştirir. Daha fazla bilgi için lütfen https://cosmetica.cc\'u ziyaret edin. OptiFine gerektirir.</string>
     <string name="notif_channel_name">Genel</string>
-    <string name="lazy_service_default_title">Amethyst Önplan Hizmeti</string>
+    <string name="lazy_service_default_title">EthernetLauncher Önplan Hizmeti</string>
     <string name="mcl_setting_veroption_installed">Kuruldu</string>
     <string name="use_global_default">(Genel varsayılanı kullan)</string>
     <string name="default_control">Varsayılan kontroller</string>
@@ -238,7 +238,7 @@
     <string name="preference_gyro_sample_rate_title">Jiroskop örnekleme oranı</string>
     <string name="preference_gyro_sample_rate_description">Eğer jiroskop kontrolleriyle performans probleminiz varsa bunu arttırın.</string>
     <string name="microsoft_login_retry_later">Çok fazla istek, Lütfen daha sonra tekrar deneyin.</string>
-    <string name="storage_required">PojavLauncher harici depolama biriminin bağlı olmasını gerektirir. Lütfen yeniden bağlayın ve uygulamayı yeniden başlatın.</string>
+    <string name="storage_required">EthernetLauncher harici depolama biriminin bağlı olmasını gerektirir. Lütfen yeniden bağlayın ve uygulamayı yeniden başlatın.</string>
     <string name="mcl_setting_title_buttonallcaps">Düğme etiketlerinde yalnızca büyük harfler kullanın</string>
     <string name="mcl_setting_subtitle_buttonallcaps">Kontrollerinizde küçük harfler kullanmak istiyorsanız bunu devre dışı bırakın.</string>
     <string name="create_profile">Yeni profil oluştur</string>
@@ -294,7 +294,7 @@
     <string name="modpack_download_downloading_mods">Modlar indiriliyor (%.2f MB / %.2f MB)</string>
     <string name="modpack_download_downloading_mods_fc">Modlar indiriliyor (%d dosyadan %d tanesi)</string>
     <string name="modpack_download_applying_overrides">Overrides uygulanıyor (%d/%d)</string>
-    <string name="modpack_install_notification_title">Pojav Mod Paketi Yükleyicisi</string>
+    <string name="modpack_install_notification_title">EthernetLauncher Mod Paketi Yükleyicisi</string>
     <string name="modpack_install_notification_success">Modpack kurulumunu tamamlamak için buraya tıklayın</string>
     <string name="modpack_install_notification_data_not_available">Mod yükleyici bilgileri indirilemedi</string>
     <string name="modpack_install_modloader_download_failed">Mod yükleyici dosyaları indirilemedi</string>
@@ -324,7 +324,7 @@
     <string name="preference_category_miscellaneous">Çeşitli ayarlar</string>
     <string name="preference_category_video">Video ayarları</string>
     <string name="notification_permission_dialog_title">İzin isteği</string>
-    <string name="notification_permission_dialog_text">PojavLauncher, uygulamadan ayrıldığınızda oyun/mod paketi indirmelerinin durmasını önlemek için bildirim gönderme izni gerektirir. Bu izin olmadan, Android PojavLauncher\'ı arka plan moduna aldığınızda indirmelerinizi kapatabilir.</string>
+    <string name="notification_permission_dialog_text">EthernetLauncher, uygulamadan ayrıldığınızda oyun/mod paketi indirmelerinin durmasını önlemek için bildirim gönderme izni gerektirir. Bu izin olmadan, Android EthernetLauncher\'ı arka plan moduna aldığınızda indirmelerinizi kapatabilir.</string>
     <string name="notification_permission_toast">Fikrinizi daha sonra Ayarlar\'a girerek her zaman değiştirebilirsiniz</string>
     <string name="preference_ask_for_notification_title">Bildirimlere izin ver</string>
     <string name="preference_ask_for_notification_description">Oyun/mod paketi arka plan indirmelerinin düzgün çalışması için gerekli olan bildirim iznini yeniden istemek için tıklayın.</string>
@@ -405,7 +405,7 @@
     <string name="mg_renderer_summary_computeShaderext">Shader paketi bozulmalarına yardımcı olabilir. Ihtiyaç yoksa devre dışı bırakın, çökmelere sebep olabilir.</string>
     <string name="mg_renderer_title_multidrawCompute">Hesaplama ile Çoklu Çizim Taklidi Kullan</string>
     <string name="mg_renderer_summary_multidrawCompute">Çoklu çizim emülasyonu için hesaplama shader’larını kullanır</string>
-    <string name="app_short_name">Amethyst</string>
+    <string name="app_short_name">EthernetLauncher</string>
     <string name="demo_versions_supported">Sadece Vanilla 1.3.1 ve üzeri sürümler deneme hesaplarında desteklenmektedir</string>
     <string name="demo_unsupported">Deneme Profili desteklenmemektedir</string>
     <string name="change_account">Lütfen hesapları değiştirmek için bu fonksiyonu kullanınız</string>
@@ -424,4 +424,67 @@
     <string name="preference_touchcontroller_vibrate_length_description">DokunmatikKontrolcü kullanılır iken oluşan titreşim uzunluğunu ayarla.</string>
     <string name="error_vanilla_json_corrupt">Vanila json dosyaları görünüşe göre bozulmuş veya deforme halde. Lütfen Github veya discord\'a bir Hata raporu yollayınız.</string>
     <string name="preference_ask_for_microphone_title">Mikrofona izin ver</string>
+    <string name="preference_auto_optimize_game_title">Oyun ayarlarını otomatik optimize et</string>
+    <string name="preference_auto_optimize_game_desc">Her oyun klasörünün ilk açılışında render mesafesi, partikül ve diğer ağır ayarları cihazına göre düşürür. Senin değiştirdiğin ayarlara dokunmaz.</string>
+    <string name="preference_install_opt_mods_title">Performans modlarını kur</string>
+    <string name="preference_install_opt_mods_desc">Sodium, Lithium, FerriteCore, ModernFix ve diğerlerini seçili Fabric profiline indirir.</string>
+    <string name="opt_mods_need_fabric">Önce bir Fabric, Quilt, Forge veya NeoForge profili seç. Performans modları mod yükleyici gerektirir.</string>
+    <string name="opt_mods_started">Performans modları kuruluyor…</string>
+    <string name="opt_mods_done">%1$d mod dosyası kuruldu, %2$d atlandı.</string>
+    <string name="opt_mods_failed">Modlar kurulamadı: %s</string>
+    <string name="preference_aggressive_fps_title">Maksimum FPS modu</string>
+    <string name="preference_aggressive_fps_desc">Cihazını düşük seviye sayar: en düşük render mesafesi, bulut, gölge, yumuşak ışık ve vinyet yok, yağmur/kar mesafesi kısa. Launcher ayrıca render çözünürlüğünü en fazla %50\'de tutar (kayıtlı değerin değişmez), saat hızlarını sabit tutar ve daha az JIT thread\'i kullanır. Mod kurma butonu Fabric\'te Exordium, Krypton, Smooth Boot ve FastQuit de ekler. Normale dönmek için kapat.</string>
+    <string name="preference_reapply_options_title">Optimize oyun ayarlarını yeniden uygula</string>
+    <string name="preference_reapply_options_desc">Seçili profil için optimizasyonu bir sonraki açılışta tekrar çalıştırır. Senin değiştirdiğin ayarlara dokunulmaz.</string>
+    <string name="preference_cpvp_mode_title">Crystal PvP modu</string>
+    <string name="preference_cpvp_mode_desc">PvP modunun yaptığı her şey ve ek olarak daha sıkı GC duraklama hedefi (15 ms): toplu patlama ve partikül anlarında takılma azalır. Mod kurma butonu Fabric\'te ayrıca totem, kristal ve obsidyen sayını gösteren Inventory HUD+ ekler. \"Açılışta sunucuya gir\" ile birlikte kullan, crystal sunucuna daha hızlı bağlanırsın. Sadece vanilla ayarlar ve HUD modları: auto crystal, auto totem veya senin yerine oynayan hiçbir şey yok. Sunucunun kurallarına bak.</string>
+    <string name="preference_network_boost_title">Ağ hızlandırma</string>
+    <string name="preference_network_boost_desc">Oyun çalışırken Wi-Fi\'ın güç tasarrufuna girmesini engeller, rastgele ping sıçramalarını azaltır ve \"Açılışta sunucuya gir\" sunucunun yaklaşık pingini oyun açılmadan gösterir. Oyun dosyalarına dokunmaz.</string>
+    <string name="advisor_ping">Sunucu pingi: yaklaşık %1$d ms</string>
+    <string name="advisor_ping_high">Sunucu pingi yüksek: yaklaşık %1$d ms. Daha yakın bir sunucu veya daha iyi bir Wi-Fi noktası dene.</string>
+    <string name="advisor_ping_failed">Ping ölçmek için sunucuya ulaşılamadı</string>
+    <string name="preference_favorite_servers_title">Favori sunucular</string>
+    <string name="preference_favorite_servers_desc">En fazla 8 adres, virgülle ayır. Örnek: play.bir.com, play.iki.com:25566</string>
+    <string name="preference_pick_favorite_title">Favori sunucu seç</string>
+    <string name="preference_pick_favorite_desc">\"Açılışta sunucuya gir\" ayarını seçtiğin sunucuya çevirir</string>
+    <string name="favorite_server_selected">Açılışta %1$s sunucusuna girilecek</string>
+    <string name="preference_fast_startup_title">Hızlı başlatma</string>
+    <string name="preference_fast_startup_desc">Minecraft ve mod sınıflarının bytecode doğrulamasını atlar, oyun ve ağır mod paketleri belirgin şekilde daha hızlı yüklenir. Ayrıca çok oyunculu uyarısını, erişilebilirlik karşılama ekranını ve öğretici ipuçlarını atlar (oyun klasörü başına bir kez, otomatik optimizasyonla). Bozuk bir mod garip şekilde çökerse daha net hata mesajları için kapat.</string>
+    <string name="pref_cat_performance">Performans</string>
+    <string name="pref_cat_pvp">PvP</string>
+    <string name="pref_cat_network">Ağ ve sunucular</string>
+    <string name="pref_cat_tools">Araçlar ve bakım</string>
+    <string name="pref_quick_profile_title">Hızlı profil</string>
+    <string name="pref_quick_profile_desc">Tek dokunuşla hazır ayarlar: Dengeli, Maks FPS, PvP veya Crystal PvP. Sadece aşağıdaki anahtarları çevirir, hepsini yine tek tek değiştirebilirsin.</string>
+    <string name="profile_balanced">Dengeli</string>
+    <string name="profile_max_fps">Maks FPS</string>
+    <string name="profile_pvp">PvP</string>
+    <string name="profile_cpvp">Crystal PvP</string>
+    <string name="profile_applied">Profil uygulandı. Oyun ayarları bir sonraki açılışta güncellenir.</string>
+    <string name="restore_options_title">Oyun ayarlarımı geri yükle</string>
+    <string name="restore_options_desc">Launcher ayarlarına ilk dokunmadan önceki options.txt dosyasını geri koyar (kopya otomatik kaydedilir).</string>
+    <string name="restore_options_done">Orijinal oyun ayarların geri geldi</string>
+    <string name="restore_options_none">Henüz yedek yok: launcher bu oyun klasörünü değiştirmedi</string>
+    <string name="cleanup_title">Log ve çökme raporlarını temizle</string>
+    <string name="cleanup_desc">Seçili oyun klasöründeki eski logları, çökme raporlarını ve JVM çökme dökümlerini siler. Dünyalara, modlara ve ayarlara dokunmaz.</string>
+    <string name="cleanup_done">%1$s MB boşaltıldı</string>
+    <string name="ping_favorites_title">Favori sunucuları test et</string>
+    <string name="ping_favorites_desc">Her favori sunucunun yaklaşık pingini ölçer ve en hızlısına girmeni sağlar</string>
+    <string name="ping_favorites_none">Önce en az bir favori sunucu ekle</string>
+    <string name="ping_favorites_started">Ping ölçülüyor...</string>
+    <string name="ping_favorites_unreachable">ulaşılamadı</string>
+    <string name="ping_favorites_use_fastest">En hızlıya gir</string>
+    <string name="device_report_title">Cihazım</string>
+    <string name="device_report_desc">Launcher\'ın bu telefon hakkında tespit ettiklerini gösterir</string>
+    <string name="device_report_yes">evet</string>
+    <string name="device_report_no">hayır</string>
+    <string name="device_report_body">Telefon: %1$s\nÇip: %2$s\nRAM: %3$d MB\nCPU çekirdeği: %4$d\nSeviye: %5$s\nGPU ailesi: %6$s\nZayıf GPU profili: %7$s\nOyun RAM\'i: %8$d MB\nRender ölçeği: yüzde %9$d</string>
+    <string name="preference_pvp_mode_title">PvP modu</string>
+    <string name="preference_pvp_mode_desc">Daha düşük girdi gecikmesi ve daha stabil nişan: vsync kapalı, FPS sınırsız, hasar sarsıntısı yok, koşarken FOV değişmez, yürüme sallanması yok, otomatik zıplama yok, minimum partikül, daha kısa GC duraklamaları, IPv4 ağ. Şimşek parlaması ve portal/mide bulantısı bozulması kapanır. Mod kurma butonu Fabric\'te ayrıca AxolotlClient (CPS sayacı, tuş göstergesi, zırh HUD, düşük ateş), Better Ping Display, Zoomify, AppleSkin ve Mod Menu ekler. Sadece vanilla ayarlar ve istemci HUD modları, haksız avantaj sağlayan bir şey yok. Sunucu kuralları farklıdır, girmeden önce kendi sunucunun kurallarına bak.</string>
+    <string name="preference_quick_join_title">Açılışta sunucuya gir</string>
+    <string name="preference_quick_join_desc">Oyun yüklenince ana menüyü atlayıp doğrudan bu sunucuya bağlanır, örneğin play.ornek.com veya play.ornek.com:25566. Kapatmak için boş bırak. Her Minecraft sürümünde çalışır.</string>
+    <string name="advisor_power_save">Pil tasarrufu açık. Birçok telefon bunda işlemciyi kısar, FPS düşük olur. En iyi performans için kapat.</string>
+    <string name="advisor_thermal">Telefon şu an zaten sıcak ve kendini yavaşlatabilir. Soğumasını bekle veya çözünürlüğü düşür.</string>
+    <string name="opt_options_reapply_done">Oyun ayarları bir sonraki açılışta tekrar optimize edilecek.</string>
+
 </resources>

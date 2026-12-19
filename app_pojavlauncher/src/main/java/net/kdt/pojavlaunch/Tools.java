@@ -70,6 +70,9 @@ import net.kdt.pojavlaunch.utils.DateUtils;
 import net.kdt.pojavlaunch.utils.DownloadUtils;
 import net.kdt.pojavlaunch.utils.FileUtils;
 import net.kdt.pojavlaunch.utils.GLInfoUtils;
+import net.kdt.pojavlaunch.utils.GameOptionsOptimizer;
+import net.kdt.pojavlaunch.utils.LaunchAdvisor;
+import net.kdt.pojavlaunch.utils.QuickJoinUtils;
 import net.kdt.pojavlaunch.utils.JREUtils;
 import net.kdt.pojavlaunch.utils.JSONUtils;
 import net.kdt.pojavlaunch.utils.MCOptionUtils;
@@ -114,7 +117,7 @@ import java.util.Map;
 public final class Tools {
     public  static final float BYTE_TO_MB = 1024 * 1024;
     public static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
-    public static String APP_NAME = "Amethyst";
+    public static String APP_NAME = "EthernetLauncher";
 
     public static final Gson GLOBAL_GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -432,6 +435,30 @@ public final class Tools {
         File gamedir = Tools.getGameDirPath(minecraftProfile);
         startControllableMitigation(activity, gamedir);
         startOldLegacy4JMitigation(activity, gamedir);
+        if(LauncherPreferences.PREF_AUTO_OPTIMIZE_GAME) {
+            try {
+                GameOptionsOptimizer.applyOnce(activity, gamedir, LauncherPreferences.PREF_AGGRESSIVE_FPS);
+            } catch (Exception e) {
+                Log.e("Tools", "Failed to optimize game options", e);
+            }
+        }
+        try {
+            LaunchAdvisor.warnIfThrottled(activity);
+        } catch (Exception e) {
+            Log.w("Tools", "Launch advisor failed", e);
+        }
+        try {
+            LaunchAdvisor.optimizeNetwork(activity);
+        } catch (Exception e) {
+            Log.w("Tools", "Network optimization failed", e);
+        }
+        if(LauncherPreferences.PREF_PVP_MODE || LauncherPreferences.PREF_CPVP_MODE) {
+            try {
+                GameOptionsOptimizer.applyPvpOnce(gamedir);
+            } catch (Exception e) {
+                Log.e("Tools", "Failed to apply PvP options", e);
+            }
+        }
         if(affectedByLTWRenderDistanceIssue()) {
             LifecycleAwareAlertDialog.DialogCreator dialogCreator = ((alertDialog, dialogBuilder) ->
                     dialogBuilder.setMessage(activity.getString(R.string.ltw_render_distance_warning_msg))
@@ -541,6 +568,7 @@ public final class Tools {
         if (hasSodiumMod) javaArgList.add("-Dsodium.checks.issue2561=false");
         javaArgList.add(versionInfo.mainClass);
         javaArgList.addAll(Arrays.asList(launchArgs));
+        addQuickJoinArgs(javaArgList, versionInfo);
         // ctx.appendlnToLog("full args: "+javaArgList.toString());
         String args = LauncherPreferences.PREF_CUSTOM_JAVA_ARGS;
         if(Tools.isValidString(minecraftProfile.javaArgs)) args = minecraftProfile.javaArgs;
@@ -796,6 +824,21 @@ public final class Tools {
             } //TODO: implement (?maybe?)
         }
         return JSONUtils.insertJSONValueList(minecraftArgs.toArray(new String[0]), varArgMap);
+    }
+
+    /** Adds "join this server on start" arguments when a server address is set in the settings. */
+    private static void addQuickJoinArgs(List<String> args, JMinecraftVersionList.Version versionInfo) {
+        String address = LauncherPreferences.PREF_QUICK_JOIN_SERVER;
+        if (!isValidString(address)) return;
+        boolean quickPlay = false;
+        try {
+            Date date = DateUtils.getOriginalReleaseDate(versionInfo);
+            // Quick Play arrived in 23w14a (5th April 2023)
+            quickPlay = date != null && !DateUtils.dateBefore(date, 2023, 3, 5);
+        } catch (ParseException e) {
+            Log.w("QuickJoin", "Unknown release date, using the legacy --server arguments", e);
+        }
+        args.addAll(QuickJoinUtils.buildArgs(address, quickPlay));
     }
 
     public static String[] getMinecraftClientArgs(MinecraftAccount profile, JMinecraftVersionList.Version versionInfo, File gameDir) {

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_name" translatable="false">Amethyst</string>
+    <string name="app_name" translatable="false">EthernetLauncher</string>
 
     <!-- Action bar part -->
 
@@ -21,7 +21,7 @@
     <string name="alerttitle_installmod">Select a mod installer</string>
 
     <!-- Error messages -->
-    <string name="error_fatal">Amethyst has unexpectedly crashed</string>
+    <string name="error_fatal">EthernetLauncher has unexpectedly crashed</string>
     <string name="error_no_version">No version!</string>
     <string name="error_show_more">Show more</string>
     <string name="error_show_less">Show less</string>
@@ -245,7 +245,7 @@
     <string name="color_default_hex" translatable="false">FFFF0000</string>
     <string name="notif_channel_name">General</string>
     <string name="notif_channel_id" translatable="false">channel_id</string>
-    <string name="lazy_service_default_title">Amethyst Foreground Service</string>
+    <string name="lazy_service_default_title">EthernetLauncher Foreground Service</string>
     <string name="mcl_setting_veroption_installed">Installed</string>
     <string name="use_global_default">(Use global default)</string>
     <string name="default_control">Default controlmap</string>
@@ -275,7 +275,7 @@
     <string name="preference_gyro_sample_rate_title">Gyroscope sampling rate</string>
     <string name="preference_gyro_sample_rate_description">If you have performance issues with gyroscope controls, increase this.</string>
     <string name="microsoft_login_retry_later">Too many requests, please try again later.</string>
-    <string name="storage_required">PojavLauncher requires external storage to be attached. Please reconnect it and restart the app.</string>
+    <string name="storage_required">EthernetLauncher requires external storage to be attached. Please reconnect it and restart the app.</string>
     <string name="mcl_setting_title_buttonallcaps">Only use capital letters in button labels</string>
     <string name="mcl_setting_subtitle_buttonallcaps">Disable this if you want to use lowercase letters in your controls.</string>
     <string name="create_profile">Create new profile</string>
@@ -342,7 +342,7 @@
     <string name="modpack_download_downloading_mods">Downloading mods (%.2f MB / %.2f MB)</string>
     <string name="modpack_download_downloading_mods_fc">Downloading mods (File %d out of %d)</string>
     <string name="modpack_download_applying_overrides">Applying overrides (%d/%d)</string>
-    <string name="modpack_install_notification_title">Pojav Modpack Installer</string>
+    <string name="modpack_install_notification_title">EthernetLauncher Modpack Installer</string>
     <string name="modpack_install_notification_success">Click here to finish modpack installation</string>
     <string name="modpack_install_notification_data_not_available">Failed to download mod loader information</string>
     <string name="modpack_install_modloader_download_failed">Failed to download the mod loader files</string>
@@ -374,7 +374,7 @@
     <string name="preference_category_miscellaneous">Miscellaneous settings</string>
     <string name="preference_category_video">Video settings</string>
     <string name="notification_permission_dialog_title">Permission request</string>
-    <string name="notification_permission_dialog_text">PojavLauncher requires a permission to post notifications to prevent game/modpack downloads from stopping when you leave the app. Without this permission, Android may shut down your downloads when you put PojavLauncher in background mode.</string>
+    <string name="notification_permission_dialog_text">EthernetLauncher requires a permission to post notifications to prevent game/modpack downloads from stopping when you leave the app. Without this permission, Android may shut down your downloads when you put EthernetLauncher in background mode.</string>
     <string name="notification_permission_toast">You can always change your mind later by going into Settings</string>
     <string name="preference_ask_for_notification_title">Allow notifications</string>
     <string name="preference_ask_for_notification_description">Click to re-request the notification permission, required for game/modpack background downloads to work properly.</string>
@@ -455,7 +455,7 @@
     <string name="mg_renderer_summary_gl43exts">May help with mod crashes. Disable if not needed, can cause crashes.</string>
     <string name="mg_renderer_title_computeShaderext">Advertise Experimental Compute Shader extension</string>
     <string name="mg_renderer_summary_computeShaderext">May help with shaderpack glitches. Disable if not needed, can cause crashes.</string>
-    <string name="app_short_name" translatable="false">Amethyst</string>
+    <string name="app_short_name" translatable="false">EthernetLauncher</string>
     <string name="demo_versions_supported">Only Vanilla 1.3.1 and above are supported on demo accounts</string>
     <string name="demo_unsupported">Demo Profile not supported</string>
     <string name="change_account">Please change accounts to use this function</string>
@@ -516,5 +516,67 @@
     <string name="import_modpack_copy">Copying modpack file to cache… (%s MB/ %s MB)</string>
     <string name="angelica_found_sfpew_notice">Angelica mod found, Simple FPE Wrapper not needed</string>
     <string name="use_angle_checkbox">Use ANGLE (might help FPS)</string>
+    <string name="preference_auto_optimize_game_title">Auto-optimize game settings</string>
+    <string name="preference_auto_optimize_game_desc">On the first launch of each game folder, lowers render distance, particles and other costly options for your device. Options you changed yourself are kept.</string>
+    <string name="preference_install_opt_mods_title">Install performance mods</string>
+    <string name="preference_install_opt_mods_desc">Downloads Sodium, Lithium, FerriteCore, ModernFix and more into the selected Fabric profile.</string>
+    <string name="opt_mods_need_fabric">Select a Fabric, Quilt, Forge or NeoForge profile first. Performance mods need a mod loader.</string>
+    <string name="opt_mods_started">Installing performance mods…</string>
+    <string name="opt_mods_done">Installed %1$d mod files, skipped %2$d.</string>
+    <string name="opt_mods_failed">Could not install the mods: %s</string>
+    <string name="preference_aggressive_fps_title">Maximum FPS mode</string>
+    <string name="preference_aggressive_fps_desc">Treats your device as low-end: lowest render distance, no clouds, shadows, smooth lighting or vignette, shorter weather. The launcher also caps the render resolution at 50% (your saved value is not changed), keeps clocks steady and uses fewer JIT threads. The mod install button adds Exordium, Krypton, Smooth Boot and FastQuit on Fabric. Turn it off to go back to normal.</string>
+    <string name="preference_reapply_options_title">Re-apply optimized game settings</string>
+    <string name="preference_reapply_options_desc">Runs the optimization again for the selected profile on its next launch. Options you changed yourself are kept.</string>
+    <string name="preference_cpvp_mode_title">Crystal PvP mode</string>
+    <string name="preference_cpvp_mode_desc">Everything PvP mode does, plus a tighter GC pause target (15 ms) so mass explosions and particles stutter less. The mod install button also adds Inventory HUD+ on Fabric, which shows your totem, crystal and obsidian counts. Pair it with \"Join server on start\" to reach your crystal server faster. Only vanilla options and HUD mods: no auto crystal, auto totem or anything that plays for you. Check your server\'s rules.</string>
+    <string name="preference_network_boost_title">Network boost</string>
+    <string name="preference_network_boost_desc">Keeps Wi-Fi out of power saving while the game runs, which cuts random ping spikes, and shows the approximate ping of your \"Join a server on start\" server before the game loads. Changes no game files.</string>
+    <string name="advisor_ping">Server ping: about %1$d ms</string>
+    <string name="advisor_ping_high">Server ping is high: about %1$d ms. Try a closer server or a better Wi-Fi spot.</string>
+    <string name="advisor_ping_failed">Could not reach the server to measure ping</string>
+    <string name="preference_favorite_servers_title">Favorite servers</string>
+    <string name="preference_favorite_servers_desc">Up to 8 addresses separated by commas, for example play.one.com, play.two.com:25566</string>
+    <string name="preference_pick_favorite_title">Pick a favorite server</string>
+    <string name="preference_pick_favorite_desc">Sets \"Join a server on start\" to the server you choose</string>
+    <string name="favorite_server_selected">Joining %1$s on start</string>
+    <string name="preference_fast_startup_title">Fast startup</string>
+    <string name="preference_fast_startup_desc">Skips bytecode verification of Minecraft and mod classes, so the game and heavy modpacks load noticeably faster. Also skips the multiplayer warning, accessibility welcome screen and tutorial hints (once per game folder, with Auto-optimize). If a broken mod crashes strangely, turn this off to get clearer error messages.</string>
+    <string name="pref_cat_performance">Performance</string>
+    <string name="pref_cat_pvp">PvP</string>
+    <string name="pref_cat_network">Network and servers</string>
+    <string name="pref_cat_tools">Tools and maintenance</string>
+    <string name="pref_quick_profile_title">Quick profile</string>
+    <string name="pref_quick_profile_desc">One tap presets: Balanced, Max FPS, PvP or Crystal PvP. They only flip the switches below, so you can still change each one.</string>
+    <string name="profile_balanced">Balanced</string>
+    <string name="profile_max_fps">Max FPS</string>
+    <string name="profile_pvp">PvP</string>
+    <string name="profile_cpvp">Crystal PvP</string>
+    <string name="profile_applied">Profile applied. Game options update on the next start.</string>
+    <string name="restore_options_title">Restore my game options</string>
+    <string name="restore_options_desc">Puts back the options.txt from before the launcher first changed it (a copy is saved automatically).</string>
+    <string name="restore_options_done">Your original game options are back</string>
+    <string name="restore_options_none">No backup yet: the launcher has not changed this game folder</string>
+    <string name="cleanup_title">Clean logs and crash reports</string>
+    <string name="cleanup_desc">Deletes old logs, crash reports and JVM crash dumps from the selected game folder. Worlds, mods and settings are never touched.</string>
+    <string name="cleanup_done">Freed %1$s MB</string>
+    <string name="ping_favorites_title">Test favorite servers</string>
+    <string name="ping_favorites_desc">Measures the approximate ping of every favorite server and lets you join the fastest one</string>
+    <string name="ping_favorites_none">Add at least one favorite server first</string>
+    <string name="ping_favorites_started">Measuring ping...</string>
+    <string name="ping_favorites_unreachable">unreachable</string>
+    <string name="ping_favorites_use_fastest">Join the fastest</string>
+    <string name="device_report_title">My device</string>
+    <string name="device_report_desc">Shows what the launcher detected about this phone</string>
+    <string name="device_report_yes">yes</string>
+    <string name="device_report_no">no</string>
+    <string name="device_report_body">Phone: %1$s\nChip: %2$s\nRAM: %3$d MB\nCPU cores: %4$d\nTier: %5$s\nGPU family: %6$s\nWeak GPU profile: %7$s\nGame RAM: %8$d MB\nRender scale: %9$d percent</string>
+    <string name="preference_pvp_mode_title">PvP mode</string>
+    <string name="preference_pvp_mode_desc">Lower input lag and a steadier crosshair: vsync off, uncapped FPS, no hurt cam, no sprint FOV change, no view bobbing, no auto-jump, minimal particles, shorter GC pauses, IPv4 networking. No lightning flash and no portal/nausea warping. The mod install button also adds AxolotlClient (CPS counter, keystrokes, armor HUD, low fire), Better Ping Display, Zoomify, AppleSkin and Mod Menu on Fabric. Only vanilla options and client HUD mods, nothing that gives an unfair advantage. Server rules differ, so check yours before joining.</string>
+    <string name="preference_quick_join_title">Join a server on start</string>
+    <string name="preference_quick_join_desc">Skips the title screen and connects straight to this server when the game loads, for example play.example.com or play.example.com:25566. Leave empty to turn off. Works on every Minecraft version.</string>
+    <string name="advisor_power_save">Battery saver is on. Many phones cap the CPU in it, so FPS will be lower. Turn it off for the best performance.</string>
+    <string name="advisor_thermal">The phone is already hot and may slow itself down. Let it cool down or lower the resolution.</string>
+    <string name="opt_options_reapply_done">Game settings will be optimized again on the next launch.</string>
 
 </resources>

@@ -74,11 +74,26 @@ public class LauncherPreferences {
 
     public static boolean PREF_MOUSE_GRAB_FORCE = false;
     public static boolean PREF_KEYBOARD_PANNING = true;
+    public static boolean PREF_AUTO_OPTIMIZE_GAME = true;
+    public static boolean PREF_AGGRESSIVE_FPS = false;
+    /** Values as the player saved them, before Maximum FPS mode caps them at runtime. The settings screen shows these. */
+    public static float PREF_SCALE_FACTOR_SAVED = 1f;
+    public static boolean PREF_SUSTAINED_PERFORMANCE_SAVED = false;
+    /** Faster game start: skips bytecode verification of game and mod classes. */
+    public static boolean PREF_FAST_STARTUP = true;
+    public static boolean PREF_PVP_MODE = false;
+    /** Keeps Wi-Fi out of power saving while playing and shows the server ping before the game starts. */
+    public static boolean PREF_NETWORK_BOOST = true;
+    /** Crystal PvP mode: includes everything PvP mode does, plus crystal-fight extras. */
+    public static boolean PREF_CPVP_MODE = false;
+    public static String PREF_QUICK_JOIN_SERVER = "";
 
 
     public static void loadPreferences(Context ctx) {
         //Required for CTRLDEF_FILE and MultiRT
         Tools.initStorageConstants(ctx);
+        // Write device-tuned defaults (resolution scale, JVM args) once, before they are read below
+        DeviceProfile.applyFirstRunDefaults(ctx, DEFAULT_PREF);
         boolean isDevicePowerful = isDevicePowerful(ctx);
 
         PREF_BUTTONSIZE = DEFAULT_PREF.getInt("buttonscale", 100);
@@ -118,6 +133,21 @@ public class LauncherPreferences {
         PREF_TOUCHCONTROLLER_VIBRATE_LENGTH = DEFAULT_PREF.getInt("touchControllerVibrateLength", 100);
         PREF_MOUSE_GRAB_FORCE = DEFAULT_PREF.getBoolean("always_grab_mouse", false);
         PREF_KEYBOARD_PANNING = DEFAULT_PREF.getBoolean("keyboardPanning", true);
+        PREF_AUTO_OPTIMIZE_GAME = DEFAULT_PREF.getBoolean("autoOptimizeGame", true);
+        PREF_AGGRESSIVE_FPS = DEFAULT_PREF.getBoolean("aggressiveFps", false);
+        PREF_PVP_MODE = DEFAULT_PREF.getBoolean("pvpMode", false);
+        PREF_NETWORK_BOOST = DEFAULT_PREF.getBoolean("networkBoost", true);
+        PREF_FAST_STARTUP = DEFAULT_PREF.getBoolean("fastStartup", true);
+        PREF_CPVP_MODE = DEFAULT_PREF.getBoolean("cpvpMode", false);
+        PREF_SCALE_FACTOR_SAVED = PREF_SCALE_FACTOR;
+        PREF_SUSTAINED_PERFORMANCE_SAVED = PREF_SUSTAINED_PERFORMANCE;
+        if (PREF_AGGRESSIVE_FPS) {
+            // Maximum FPS mode, applied at runtime only: the saved settings stay as they are.
+            // Render at most half the screen resolution and keep the clocks steady.
+            PREF_SCALE_FACTOR = Math.min(PREF_SCALE_FACTOR, 0.5f);
+            PREF_SUSTAINED_PERFORMANCE = true;
+        }
+        PREF_QUICK_JOIN_SERVER = DEFAULT_PREF.getString("quickJoinServer", "");
 
         // User may have deleted their default control
         String userDefCtrl = DEFAULT_PREF.getString("defaultCtrl", Tools.CTRLDEF_FILE);
