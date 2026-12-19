@@ -12,6 +12,7 @@ import net.kdt.pojavlaunch.R;
 import net.kdt.pojavlaunch.Tools;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.util.Arrays;
@@ -87,10 +88,18 @@ public final class LaunchAdvisor {
     public static long measurePing(String host, int port) {
         long[] times = new long[PING_SAMPLES];
         int ok = 0;
+        // resolve the name once, outside the timed part, so DNS never inflates the result
+        final InetAddress resolved;
+        try {
+            resolved = InetAddress.getByName(host);
+        } catch (Exception e) {
+            Log.d(TAG, "Could not resolve " + host + ": " + e);
+            return -1;
+        }
         for (int i = 0; i < PING_SAMPLES; i++) {
             try (Socket socket = new Socket()) {
                 long start = System.nanoTime();
-                socket.connect(new InetSocketAddress(host, port), PING_TIMEOUT_MS);
+                socket.connect(new InetSocketAddress(resolved, port), PING_TIMEOUT_MS);
                 times[ok++] = (System.nanoTime() - start) / 1_000_000L;
             } catch (Exception e) {
                 Log.d(TAG, "Ping sample failed: " + e);

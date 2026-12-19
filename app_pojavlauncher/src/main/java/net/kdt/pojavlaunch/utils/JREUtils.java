@@ -413,10 +413,17 @@ public class JREUtils {
             userArgs.add("-Djava.net.preferIPv4Stack=true");
         }
 
+        if(LauncherPreferences.PREF_NETWORK_BOOST) {
+            // Java tries IPv6 first on dual-stack hosts; a broken IPv6 route then costs seconds on connect.
+            userArgs.add("-Djava.net.preferIPv4Stack=true");
+        }
+
         if(LauncherPreferences.PREF_FAST_STARTUP) {
             // Faster load: do not verify the bytecode of Minecraft and mod classes (thousands of classes
             // are loaded at start). The class sharing archive of the runtime stays on.
             userArgs.add("-XX:+IgnoreUnrecognizedVMOptions");
+            // BytecodeVerificationRemote is a diagnostic flag: the JVM refuses to start unless it is unlocked first
+            userArgs.add("-XX:+UnlockDiagnosticVMOptions");
             userArgs.add("-XX:-BytecodeVerificationRemote");
             userArgs.add("-Xshare:auto");
         }

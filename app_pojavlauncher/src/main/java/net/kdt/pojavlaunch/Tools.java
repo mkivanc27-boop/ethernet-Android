@@ -459,6 +459,11 @@ public final class Tools {
                 Log.e("Tools", "Failed to apply PvP options", e);
             }
         }
+        try {
+            GameOptionsOptimizer.applyFpsLimit(gamedir, LauncherPreferences.PREF_FPS_LIMIT);
+        } catch (Exception e) {
+            Log.e("Tools", "Failed to apply the FPS limit", e);
+        }
         if(affectedByLTWRenderDistanceIssue()) {
             LifecycleAwareAlertDialog.DialogCreator dialogCreator = ((alertDialog, dialogBuilder) ->
                     dialogBuilder.setMessage(activity.getString(R.string.ltw_render_distance_warning_msg))

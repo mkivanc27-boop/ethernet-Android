@@ -31,7 +31,13 @@ import net.kdt.pojavlaunch.value.launcherprofiles.MinecraftProfile;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 /**
  * Fragment for any settings video related
@@ -101,6 +107,10 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         });
         requirePreference("ping_favorites").setOnPreferenceClickListener(preference -> {
             pingFavorites();
+            return true;
+        });
+        requirePreference("find_region").setOnPreferenceClickListener(preference -> {
+            findBestRegion();
             return true;
         });
         requirePreference("device_report").setOnPreferenceClickListener(preference -> {
@@ -226,6 +236,86 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
                             (dialog, which) -> selectJoinServer(fastest));
                 }
                 builder.show();
+            });
+        });
+    }
+
+    private static final String[] REGION_PREFIXES = {"eu.", "na.", "east.", "west.", "as.", "asia.", "sa.", "au.", "oce."};
+
+    /**
+     * Servers often publish regional addresses (eu.example.com, na.example.com ...). The distance to the
+     * server is what decides ping, so this tests each one of them in parallel and offers the fastest.
+     */
+    private void findBestRegion() {
+        final Context uiContext = requireContext();
+        final Context appContext = uiContext.getApplicationContext();
+        String current = LauncherPreferences.PREF_QUICK_JOIN_SERVER;
+        if (QuickJoinUtils.parseEndpoint(current) == null) {
+            List<String> favorites = readFavoriteServers();
+            current = favorites.isEmpty() ? "" : favorites.get(0);
+        }
+        String[] endpoint = QuickJoinUtils.parseEndpoint(current);
+        if (endpoint == null) {
+            Toast.makeText(appContext, R.string.find_region_none, Toast.LENGTH_LONG).show();
+            return;
+        }
+        String baseHost = endpoint[0].toLowerCase(Locale.ROOT);
+        for (String prefix : REGION_PREFIXES) {
+            if (baseHost.startsWith(prefix)) {
+                baseHost = baseHost.substring(prefix.length());
+                break;
+            }
+        }
+        final String base = baseHost;
+        final int port = Integer.parseInt(endpoint[1]);
+        final List<String> hosts = new ArrayList<>();
+        hosts.add(base);
+        if (base.indexOf('.') > 0) {
+            for (String prefix : REGION_PREFIXES) hosts.add(prefix + base);
+        }
+        Toast.makeText(appContext, R.string.ping_favorites_started, Toast.LENGTH_SHORT).show();
+
+        PojavApplication.sExecutorService.execute(() -> {
+            final List<String[]> results = new ArrayList<>(); // {address, ping}
+            ExecutorService pool = Executors.newFixedThreadPool(4);
+            try {
+                List<Callable<Long>> jobs = new ArrayList<>();
+                for (String host : hosts) jobs.add(() -> LaunchAdvisor.measurePing(host, port));
+                List<Future<Long>> futures = pool.invokeAll(jobs);
+                for (int i = 0; i < hosts.size(); i++) {
+                    long ping;
+                    try {
+                        ping = futures.get(i).get();
+                    } catch (Exception e) {
+                        ping = -1;
+                    }
+                    if (ping < 0) continue;
+                    String address = port == 25565 ? hosts.get(i) : hosts.get(i) + ":" + port;
+                    results.add(new String[]{address, Long.toString(ping)});
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            } finally {
+                pool.shutdownNow();
+            }
+            Collections.sort(results, (a, b) -> Long.compare(Long.parseLong(a[1]), Long.parseLong(b[1])));
+
+            Tools.runOnUiThread(() -> {
+                if (!isAdded()) return;
+                if (results.isEmpty()) {
+                    Toast.makeText(appContext, R.string.find_region_nothing, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                StringBuilder report = new StringBuilder();
+                for (String[] row : results) report.append(row[0]).append("  ->  ").append(row[1]).append(" ms\n");
+                final String fastest = results.get(0)[0];
+                new AlertDialog.Builder(uiContext)
+                        .setTitle(R.string.find_region_title_result)
+                        .setMessage(report.toString())
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(R.string.ping_favorites_use_fastest,
+                                (dialog, which) -> selectJoinServer(fastest))
+                        .show();
             });
         });
     }

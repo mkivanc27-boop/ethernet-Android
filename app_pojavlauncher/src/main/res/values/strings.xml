@@ -579,4 +579,27 @@
     <string name="advisor_thermal">The phone is already hot and may slow itself down. Let it cool down or lower the resolution.</string>
     <string name="opt_options_reapply_done">Game settings will be optimized again on the next launch.</string>
 
+    <string name="mg_renderer_title_multidrawCompute">Use Multidraw Compute Emulation</string>
+    <string name="mg_renderer_summary_multidrawCompute">Uses compute shaders for multidraw emulation</string>
+    <string name="find_region_title">Find the closest server region</string>
+    <string name="find_region_desc">Tests regional addresses (eu., na., east., as. ...) of your join server and picks the lowest ping</string>
+    <string name="find_region_none">Type a server in \"Join a server on start\" (or add a favorite) first</string>
+    <string name="find_region_title_result">Region results</string>
+    <string name="find_region_nothing">No regional address answered</string>
+    <string name="pref_fps_limit_title">FPS limit</string>
+    <string name="pref_fps_limit_desc">Does not raise average FPS. A cap just under what the phone can hold keeps it cooler, so FPS drops less after a few minutes. Written to options.txt at every launch</string>
+    <string-array name="fps_limit_entries">
+        <item>Do not touch</item>
+        <item>Unlimited</item>
+        <item>60 FPS</item>
+        <item>45 FPS</item>
+        <item>30 FPS</item>
+    </string-array>
+    <string-array name="fps_limit_values" translatable="false">
+        <item>off</item>
+        <item>unlimited</item>
+        <item>60</item>
+        <item>45</item>
+        <item>30</item>
+    </string-array>
 </resources>

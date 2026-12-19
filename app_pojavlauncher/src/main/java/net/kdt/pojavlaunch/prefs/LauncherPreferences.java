@@ -87,6 +87,8 @@ public class LauncherPreferences {
     /** Crystal PvP mode: includes everything PvP mode does, plus crystal-fight extras. */
     public static boolean PREF_CPVP_MODE = false;
     public static String PREF_QUICK_JOIN_SERVER = "";
+    /** "off" leaves maxFps alone, "unlimited" or a number writes it to options.txt at every launch. */
+    public static String PREF_FPS_LIMIT = "off";
 
 
     public static void loadPreferences(Context ctx) {
@@ -148,6 +150,7 @@ public class LauncherPreferences {
             PREF_SUSTAINED_PERFORMANCE = true;
         }
         PREF_QUICK_JOIN_SERVER = DEFAULT_PREF.getString("quickJoinServer", "");
+        PREF_FPS_LIMIT = DEFAULT_PREF.getString("fpsLimit", "off");
 
         // User may have deleted their default control
         String userDefCtrl = DEFAULT_PREF.getString("defaultCtrl", Tools.CTRLDEF_FILE);

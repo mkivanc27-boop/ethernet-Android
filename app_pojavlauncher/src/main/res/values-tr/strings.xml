@@ -487,4 +487,18 @@
     <string name="advisor_thermal">Telefon şu an zaten sıcak ve kendini yavaşlatabilir. Soğumasını bekle veya çözünürlüğü düşür.</string>
     <string name="opt_options_reapply_done">Oyun ayarları bir sonraki açılışta tekrar optimize edilecek.</string>
 
+    <string name="find_region_title">En yakın sunucu bölgesini bul</string>
+    <string name="find_region_desc">Açılışta girilecek sunucunun bölge adreslerini (eu., na., east., as. ...) dener ve en düşük pingi seçer</string>
+    <string name="find_region_none">Önce \"Açılışta sunucuya gir\" alanına bir sunucu yaz (veya favori ekle)</string>
+    <string name="find_region_title_result">Bölge sonuçları</string>
+    <string name="find_region_nothing">Hiçbir bölge adresi yanıt vermedi</string>
+    <string name="pref_fps_limit_title">FPS sınırı</string>
+    <string name="pref_fps_limit_desc">Ortalama FPS\'i artırmaz. Telefonun tutabildiğinin biraz altında bir sınır, telefonu serin tutar ve birkaç dakika sonra FPS\'in düşmesini azaltır. Her açılışta options.txt\'ye yazılır</string>
+    <string-array name="fps_limit_entries">
+        <item>Dokunma</item>
+        <item>Sınırsız</item>
+        <item>60 FPS</item>
+        <item>45 FPS</item>
+        <item>30 FPS</item>
+    </string-array>
 </resources>

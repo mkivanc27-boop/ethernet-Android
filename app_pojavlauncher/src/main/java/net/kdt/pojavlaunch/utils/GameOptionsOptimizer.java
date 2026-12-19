@@ -209,6 +209,33 @@ public final class GameOptionsOptimizer {
         return ok;
     }
 
+    /**
+     * Writes the player's chosen FPS cap into options.txt (an explicit choice, so it always applies).
+     * @param mode "off" does nothing, "unlimited" writes 260, otherwise the number of frames per second
+     */
+    public static void applyFpsLimit(File gameDir, String mode) throws IOException {
+        if (gameDir == null || mode == null || "off".equals(mode)) return;
+        String value = "unlimited".equals(mode) ? "260" : mode;
+        try {
+            Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            return;
+        }
+        if (!gameDir.isDirectory() && !gameDir.mkdirs()) return;
+        backupOnce(gameDir);
+        File options = new File(gameDir, "options.txt");
+        List<String> lines = readLines(options);
+        boolean found = false;
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).startsWith("maxFps:")) {
+                lines.set(i, "maxFps:" + value);
+                found = true;
+            }
+        }
+        if (!found) lines.add("maxFps:" + value);
+        writeLines(options, lines);
+    }
+
     /** Core logic, kept free of Android classes so it can be tested on a plain JVM. */
     static int apply(File optionsFile, int tierIndex) throws IOException {
         return apply(optionsFile, RULES, tierIndex);

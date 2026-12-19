@@ -15,6 +15,7 @@
         <androidx.preference.SwitchPreferenceCompat android:defaultValue="true" android:key="autoOptimizeGame" android:summary="@string/preference_auto_optimize_game_desc" android:title="@string/preference_auto_optimize_game_title" />
         <androidx.preference.SwitchPreferenceCompat android:defaultValue="false" android:key="aggressiveFps" android:summary="@string/preference_aggressive_fps_desc" android:title="@string/preference_aggressive_fps_title" />
         <androidx.preference.SwitchPreferenceCompat android:defaultValue="true" android:key="fastStartup" android:summary="@string/preference_fast_startup_desc" android:title="@string/preference_fast_startup_title" />
+        <androidx.preference.ListPreference android:key="fpsLimit" android:defaultValue="off" android:entries="@array/fps_limit_entries" android:entryValues="@array/fps_limit_values" android:dialogTitle="@string/pref_fps_limit_title" android:title="@string/pref_fps_limit_title" android:summary="@string/pref_fps_limit_desc" />
         <Preference android:key="reapply_game_options" android:summary="@string/preference_reapply_options_desc" android:title="@string/preference_reapply_options_title" />
         <Preference android:key="install_optimization_mods" android:summary="@string/preference_install_opt_mods_desc" android:title="@string/preference_install_opt_mods_title" />
     </PreferenceCategory>
@@ -28,6 +29,7 @@
         <androidx.preference.EditTextPreference android:key="favoriteServers" android:defaultValue="" android:dialogTitle="@string/preference_favorite_servers_title" android:summary="@string/preference_favorite_servers_desc" android:title="@string/preference_favorite_servers_title" />
         <androidx.preference.ListPreference android:key="pickFavoriteServer" android:dialogTitle="@string/preference_pick_favorite_title" android:summary="@string/preference_pick_favorite_desc" android:title="@string/preference_pick_favorite_title" />
         <Preference android:key="ping_favorites" android:title="@string/ping_favorites_title" android:summary="@string/ping_favorites_desc" />
+        <Preference android:key="find_region" android:title="@string/find_region_title" android:summary="@string/find_region_desc" />
     </PreferenceCategory>
     <PreferenceCategory android:title="@string/pref_cat_tools">
         <Preference android:key="restore_game_options" android:title="@string/restore_options_title" android:summary="@string/restore_options_desc" />
