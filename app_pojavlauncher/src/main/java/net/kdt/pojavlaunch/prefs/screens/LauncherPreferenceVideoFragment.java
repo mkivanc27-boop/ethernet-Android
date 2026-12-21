@@ -22,8 +22,11 @@ import net.kdt.pojavlaunch.modloaders.modpacks.api.OptimizationModInstaller;
 import net.kdt.pojavlaunch.prefs.CustomSeekBarPreference;
 import net.kdt.pojavlaunch.prefs.DeviceProfile;
 import net.kdt.pojavlaunch.utils.CleanupUtils;
+import net.kdt.pojavlaunch.utils.DisplayBoost;
 import net.kdt.pojavlaunch.utils.GameOptionsOptimizer;
 import net.kdt.pojavlaunch.utils.LaunchAdvisor;
+import net.kdt.pojavlaunch.utils.NetworkAdvice;
+import net.kdt.pojavlaunch.utils.NetworkQuality;
 import net.kdt.pojavlaunch.utils.QuickJoinUtils;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.value.launcherprofiles.LauncherProfiles;
@@ -38,6 +41,7 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Fragment for any settings video related
@@ -97,6 +101,13 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
             applyQuickProfile(String.valueOf(value));
             return false;
         });
+
+        ListPreference refreshRate = requirePreference("refreshRate", ListPreference.class);
+        refreshRate.setEntries(new CharSequence[]{
+                getString(R.string.refresh_rate_auto), "60 Hz", "90 Hz", "120 Hz",
+                getString(R.string.refresh_rate_max)});
+        refreshRate.setEntryValues(new CharSequence[]{DisplayBoost.AUTO, "60", "90", "120", DisplayBoost.MAX});
+
         requirePreference("restore_game_options").setOnPreferenceClickListener(preference -> {
             restoreGameOptions();
             return true;
@@ -111,6 +122,10 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         });
         requirePreference("find_region").setOnPreferenceClickListener(preference -> {
             findBestRegion();
+            return true;
+        });
+        requirePreference("network_test").setOnPreferenceClickListener(preference -> {
+            runNetworkTest();
             return true;
         });
         requirePreference("device_report").setOnPreferenceClickListener(preference -> {
@@ -160,6 +175,7 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         setSwitch("cpvpMode", "cpvp".equals(id));
         setSwitch("fastStartup", true);
         setSwitch("networkBoost", true);
+        setSwitch("threadBoost", true);
         MinecraftProfile profile = LauncherProfiles.getCurrentProfile();
         // let the options optimizer run again so the new profile reaches options.txt on the next start
         if (profile != null) GameOptionsOptimizer.resetMarker(Tools.getGameDirPath(profile));
@@ -240,7 +256,16 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         });
     }
 
-    private static final String[] REGION_PREFIXES = {"eu.", "na.", "east.", "west.", "as.", "asia.", "sa.", "au.", "oce."};
+    /**
+     * The server the player joins on start as {host, port}, or their first favorite when none is set.
+     * @return null when there is no valid server address anywhere
+     */
+    private String[] joinTarget() {
+        String[] endpoint = QuickJoinUtils.parseEndpoint(LauncherPreferences.PREF_QUICK_JOIN_SERVER);
+        if (endpoint != null) return endpoint;
+        List<String> favorites = readFavoriteServers();
+        return favorites.isEmpty() ? null : QuickJoinUtils.parseEndpoint(favorites.get(0));
+    }
 
     /**
      * Servers often publish regional addresses (eu.example.com, na.example.com ...). The distance to the
@@ -249,39 +274,23 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
     private void findBestRegion() {
         final Context uiContext = requireContext();
         final Context appContext = uiContext.getApplicationContext();
-        String current = LauncherPreferences.PREF_QUICK_JOIN_SERVER;
-        if (QuickJoinUtils.parseEndpoint(current) == null) {
-            List<String> favorites = readFavoriteServers();
-            current = favorites.isEmpty() ? "" : favorites.get(0);
-        }
-        String[] endpoint = QuickJoinUtils.parseEndpoint(current);
+        String[] endpoint = joinTarget();
         if (endpoint == null) {
             Toast.makeText(appContext, R.string.find_region_none, Toast.LENGTH_LONG).show();
             return;
         }
-        String baseHost = endpoint[0].toLowerCase(Locale.ROOT);
-        for (String prefix : REGION_PREFIXES) {
-            if (baseHost.startsWith(prefix)) {
-                baseHost = baseHost.substring(prefix.length());
-                break;
-            }
-        }
-        final String base = baseHost;
         final int port = Integer.parseInt(endpoint[1]);
-        final List<String> hosts = new ArrayList<>();
-        hosts.add(base);
-        if (base.indexOf('.') > 0) {
-            for (String prefix : REGION_PREFIXES) hosts.add(prefix + base);
-        }
+        final List<String> hosts = QuickJoinUtils.regionCandidates(endpoint[0]);
         Toast.makeText(appContext, R.string.ping_favorites_started, Toast.LENGTH_SHORT).show();
 
         PojavApplication.sExecutorService.execute(() -> {
             final List<String[]> results = new ArrayList<>(); // {address, ping}
-            ExecutorService pool = Executors.newFixedThreadPool(4);
+            ExecutorService pool = Executors.newFixedThreadPool(8);
             try {
                 List<Callable<Long>> jobs = new ArrayList<>();
                 for (String host : hosts) jobs.add(() -> LaunchAdvisor.measurePing(host, port));
-                List<Future<Long>> futures = pool.invokeAll(jobs);
+                // a name that resolves but never answers would cost 3 x 2.5 s, so the whole search is capped
+                List<Future<Long>> futures = pool.invokeAll(jobs, 30, TimeUnit.SECONDS);
                 for (int i = 0; i < hosts.size(); i++) {
                     long ping;
                     try {
@@ -320,9 +329,95 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
         });
     }
 
+    /**
+     * Probes the join server about 20 times and shows the average ping, the jitter (how much it jumps
+     * around), the packets that got no answer, and what on the phone's side could be improved.
+     */
+    private void runNetworkTest() {
+        final Context uiContext = requireContext();
+        final Context appContext = uiContext.getApplicationContext();
+        final String[] endpoint = joinTarget();
+        if (endpoint == null) {
+            Toast.makeText(appContext, R.string.find_region_none, Toast.LENGTH_LONG).show();
+            return;
+        }
+        final String host = endpoint[0];
+        final int port = Integer.parseInt(endpoint[1]);
+        final String address = port == 25565 ? host : host + ":" + port;
+        Toast.makeText(appContext, R.string.net_test_running, Toast.LENGTH_LONG).show();
+
+        PojavApplication.sExecutorService.execute(() -> {
+            long[] samples = LaunchAdvisor.sampleLatency(host, port,
+                    NetworkQuality.TEST_PROBES, NetworkQuality.TEST_INTERVAL_MS);
+            final NetworkQuality.Summary summary = NetworkQuality.summarize(samples);
+            final NetworkAdvice.Snapshot link = NetworkAdvice.snapshot(appContext);
+
+            Tools.runOnUiThread(() -> {
+                if (!isAdded()) return;
+                StringBuilder text = new StringBuilder();
+                if (summary.unreachable()) {
+                    text.append(getString(R.string.net_test_unreachable, address));
+                } else {
+                    text.append(getString(R.string.net_test_result_body, address, summary.avg, summary.min,
+                            summary.max, summary.jitter, summary.lost, summary.sent,
+                            getString(ratingText(summary.rating)), describeLink(appContext, link)));
+                }
+                long measured = summary.unreachable() ? NetworkAdvice.PING_FAILED : summary.avg;
+                boolean first = true;
+                for (NetworkAdvice.Tip tip : NetworkAdvice.evaluate(link, measured, NetworkQuality.isUnstable(summary))) {
+                    text.append(first ? "\n\n" : "\n").append("\u2022 ")
+                            .append(getString(NetworkAdvice.messageFor(tip)));
+                    first = false;
+                }
+                new AlertDialog.Builder(uiContext)
+                        .setTitle(R.string.net_test_result_title)
+                        .setMessage(text.toString())
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            });
+        });
+    }
+
+    private static int ratingText(NetworkQuality.Rating rating) {
+        switch (rating) {
+            case GREAT: return R.string.net_rating_great;
+            case GOOD: return R.string.net_rating_good;
+            case OKAY: return R.string.net_rating_okay;
+            default: return R.string.net_rating_bad;
+        }
+    }
+
+    /** How the phone is connected, in a few words, e.g. "Wi-Fi 5 GHz, signal -52 dBm". */
+    private static String describeLink(Context ctx, NetworkAdvice.Snapshot link) {
+        if (link == null) return "?";
+        if (link.vpn) return ctx.getString(R.string.net_link_vpn);
+        if (link.onWifi) {
+            String band = NetworkAdvice.bandLabel(link.wifiMhz);
+            if (link.wifiRssi == 0 || band.isEmpty()) return ctx.getString(R.string.net_link_wifi);
+            return ctx.getString(R.string.net_link_wifi_detail, band, link.wifiRssi);
+        }
+        if (link.onCellular) return ctx.getString(link.roaming ? R.string.net_link_roaming : R.string.net_link_mobile);
+        return "?";
+    }
+
+    /** The refresh-rate setting in the player's language ("Automatic", "highest the screen supports", "60 Hz"). */
+    private static String refreshRateLabel(Context ctx, String setting) {
+        if (setting == null || DisplayBoost.AUTO.equals(setting)) return ctx.getString(R.string.refresh_rate_auto);
+        if (DisplayBoost.MAX.equals(setting)) return ctx.getString(R.string.refresh_rate_max);
+        return setting + " Hz";
+    }
+
+    /** "60, 90 Hz (now 90 Hz)" in the player's language; just the supported rates when the current one is unknown. */
+    private String describeScreen() {
+        String rates = DisplayBoost.describeModes(requireActivity());
+        int now = DisplayBoost.currentRate(requireActivity());
+        return now > 0 ? getString(R.string.device_report_screen, rates, now) : rates;
+    }
+
     /** Shows what the launcher knows about this phone, handy when asking for help. */
     private void showDeviceReport() {
         Context ctx = requireContext();
+        Context appContext = ctx.getApplicationContext();
         DeviceProfile.Tier tier = DeviceProfile.detectTier(ctx);
         String body = getString(R.string.device_report_body,
                 Build.MANUFACTURER + " " + Build.MODEL,
@@ -333,7 +428,11 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
                 DeviceProfile.detectGpuFamily().name(),
                 getString(DeviceProfile.isWeakGpu() ? R.string.device_report_yes : R.string.device_report_no),
                 LauncherPreferences.PREF_RAM_ALLOCATION,
-                (int) (LauncherPreferences.PREF_SCALE_FACTOR_SAVED * 100));
+                (int) (LauncherPreferences.PREF_SCALE_FACTOR_SAVED * 100),
+                describeScreen(),
+                refreshRateLabel(appContext, LauncherPreferences.PREF_REFRESH_RATE),
+                getString(LauncherPreferences.PREF_THREAD_BOOST ? R.string.device_report_yes : R.string.device_report_no),
+                describeLink(appContext, NetworkAdvice.snapshot(appContext)));
         new AlertDialog.Builder(ctx)
                 .setTitle(R.string.device_report_title)
                 .setMessage(body)
@@ -367,6 +466,10 @@ public class LauncherPreferenceVideoFragment extends LauncherPreferenceFragment 
     private void installOptimizationMods() {
         final Context appContext = requireContext().getApplicationContext();
         MinecraftProfile profile = LauncherProfiles.getCurrentProfile();
+        if (profile == null || profile.lastVersionId == null) {
+            Toast.makeText(appContext, R.string.opt_mods_need_fabric, Toast.LENGTH_LONG).show();
+            return;
+        }
         OptimizationModInstaller.Target target = OptimizationModInstaller.parseTarget(
                 profile.lastVersionId, readInheritsFrom(profile.lastVersionId));
         if (target == null) {

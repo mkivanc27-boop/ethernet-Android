@@ -82,6 +82,10 @@ public final class GameOptionsOptimizer {
             new Rule("vignette",               new String[]{"false", "false", null}, "true"),
             // 1.21.2+ blurs the menu background every frame
             new Rule("menuBackgroundBlurriness", new String[]{"0", "0", null}, "5"),
+            // OpenGL debug output makes the driver check and report every call; nothing on a phone reads it.
+            // 0 turns the callback off (versions without the option ignore the line). Vanilla writes 1 or 3
+            // depending on the version, and the option is not in the video menu, so both count as untouched.
+            new Rule("glDebugVerbosity",       new String[]{"0", "0", "0"}, "1", "3"),
     };
 
     /**

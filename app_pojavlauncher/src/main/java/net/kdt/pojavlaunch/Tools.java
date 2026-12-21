@@ -67,6 +67,7 @@ import net.kdt.pojavlaunch.plugins.FFmpegPlugin;
 import net.kdt.pojavlaunch.prefs.LauncherPreferences;
 import net.kdt.pojavlaunch.tasks.AsyncAssetManager;
 import net.kdt.pojavlaunch.utils.DateUtils;
+import net.kdt.pojavlaunch.utils.DisplayBoost;
 import net.kdt.pojavlaunch.utils.DownloadUtils;
 import net.kdt.pojavlaunch.utils.FileUtils;
 import net.kdt.pojavlaunch.utils.GLInfoUtils;
@@ -451,6 +452,12 @@ public final class Tools {
             LaunchAdvisor.optimizeNetwork(activity);
         } catch (Exception e) {
             Log.w("Tools", "Network optimization failed", e);
+        }
+        try {
+            // Asks the display for the chosen refresh rate (for example a steady 60 Hz on a 90 Hz panel)
+            DisplayBoost.apply(activity, LauncherPreferences.PREF_REFRESH_RATE);
+        } catch (Exception e) {
+            Log.w("Tools", "Refresh rate request failed", e);
         }
         if(LauncherPreferences.PREF_PVP_MODE || LauncherPreferences.PREF_CPVP_MODE) {
             try {

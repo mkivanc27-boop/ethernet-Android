@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  EthernetLauncher: permissions for the network and performance helpers.
+  Gradle merges this file into the app manifest at build time, so the main AndroidManifest.xml is untouched.
+  - WAKE_LOCK: keeps Wi-Fi out of power saving while the game runs (low latency Wi-Fi lock)
+  - ACCESS_WIFI_STATE, ACCESS_NETWORK_STATE: read the Wi-Fi band, signal, VPN and roaming state for ping tips
+  - CHANGE_NETWORK_STATE: only used by the experimental Wi-Fi / mobile data picker (off by default)
+  Every use is wrapped in try/catch, so the game still runs if a permission is missing.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+</manifest>

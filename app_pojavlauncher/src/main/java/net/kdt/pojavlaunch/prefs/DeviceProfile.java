@@ -28,6 +28,8 @@ import java.util.Locale;
 public final class DeviceProfile {
     private static final String TAG = "DeviceProfile";
     private static final String KEY_APPLIED = "deviceProfileApplied";
+    /** Second stage: defaults of settings that were added after the first release, applied once. */
+    private static final String KEY_APPLIED_V3 = "deviceProfileAppliedV3";
 
     public enum GpuFamily { MALI, ADRENO, UNKNOWN }
 
@@ -197,10 +199,34 @@ public final class DeviceProfile {
     }
 
     /**
+     * Screen refresh rate to ask for: budget chips with a small GPU cannot hold 90 Hz in Minecraft, and
+     * frames then land unevenly. A steady 60 Hz paces them evenly. Everything else leaves it to the system.
+     */
+    static String recommendedRefreshRate(boolean weakGpu) {
+        return weakGpu ? "60" : "auto";
+    }
+
+    /**
      * Writes the recommended values for settings the user has not set yet.
-     * Runs only on the first launch of the preferences.
+     * Runs only on the first launch of the preferences. Settings that were added in later releases get
+     * their defaults once, on the first launch after the update.
      */
     public static void applyFirstRunDefaults(Context ctx, SharedPreferences prefs) {
+        applyBaseDefaults(ctx, prefs);
+        applyV3Defaults(prefs);
+    }
+
+    private static void applyV3Defaults(SharedPreferences prefs) {
+        if (prefs.getBoolean(KEY_APPLIED_V3, false)) return;
+        SharedPreferences.Editor editor = prefs.edit();
+        if (!prefs.contains("refreshRate")) {
+            editor.putString("refreshRate", recommendedRefreshRate(isWeakGpu()));
+        }
+        editor.putBoolean(KEY_APPLIED_V3, true);
+        editor.apply();
+    }
+
+    private static void applyBaseDefaults(Context ctx, SharedPreferences prefs) {
         if (prefs.getBoolean(KEY_APPLIED, false)) return;
 
         Tier tier = detectTier(ctx);

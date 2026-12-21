@@ -89,6 +89,12 @@ public class LauncherPreferences {
     public static String PREF_QUICK_JOIN_SERVER = "";
     /** "off" leaves maxFps alone, "unlimited" or a number writes it to options.txt at every launch. */
     public static String PREF_FPS_LIMIT = "off";
+    /** Raises the priority of the render and network threads over the background workers. */
+    public static boolean PREF_THREAD_BOOST = true;
+    /** "auto", "max" or a rate in Hz that is asked from the display while the game runs. */
+    public static String PREF_REFRESH_RATE = "auto";
+    /** Experimental: sends the game over Wi-Fi or mobile data, whichever reaches the server faster. */
+    public static boolean PREF_NETWORK_PICKER = false;
 
 
     public static void loadPreferences(Context ctx) {
@@ -151,6 +157,9 @@ public class LauncherPreferences {
         }
         PREF_QUICK_JOIN_SERVER = DEFAULT_PREF.getString("quickJoinServer", "");
         PREF_FPS_LIMIT = DEFAULT_PREF.getString("fpsLimit", "off");
+        PREF_THREAD_BOOST = DEFAULT_PREF.getBoolean("threadBoost", true);
+        PREF_REFRESH_RATE = DEFAULT_PREF.getString("refreshRate", "auto");
+        PREF_NETWORK_PICKER = DEFAULT_PREF.getBoolean("networkPicker", false);
 
         // User may have deleted their default control
         String userDefCtrl = DEFAULT_PREF.getString("defaultCtrl", Tools.CTRLDEF_FILE);

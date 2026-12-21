@@ -3,6 +3,7 @@ package net.kdt.pojavlaunch.utils;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Builds the game arguments that make Minecraft connect to a server right after loading,
@@ -11,7 +12,48 @@ import java.util.List;
 public final class QuickJoinUtils {
     private static final int DEFAULT_PORT = 25565;
 
+    /** Regional address prefixes that servers commonly publish (eu.example.com, de.example.com ...). */
+    private static final String[] REGION_PREFIXES = {
+            "eu.", "na.", "east.", "west.", "as.", "asia.", "sa.", "au.", "oce.",
+            "tr.", "de.", "fr.", "uk.", "nl.", "pl.", "fi.", "ru.", "us.", "ca.", "sg.", "jp.", "br.", "me."
+    };
+
     private QuickJoinUtils() {}
+
+    /**
+     * The addresses worth testing to find the closest region of a server: the plain domain, plus the same
+     * domain behind each regional prefix. An address that already starts with a prefix is reduced to the
+     * plain domain first. IP addresses have no regions, so only the address itself comes back for them.
+     * @return the candidates, the plain domain first; empty when the host is empty
+     */
+    public static List<String> regionCandidates(String host) {
+        List<String> hosts = new ArrayList<>();
+        if (host == null) return hosts;
+        String base = host.trim().toLowerCase(Locale.ROOT);
+        if (base.isEmpty()) return hosts;
+        for (String prefix : REGION_PREFIXES) {
+            // only strip it when a real domain is left ("tr.net" is a domain, not the region "tr" of "net")
+            if (base.startsWith(prefix) && base.substring(prefix.length()).indexOf('.') > 0) {
+                base = base.substring(prefix.length());
+                break;
+            }
+        }
+        hosts.add(base);
+        if (base.indexOf('.') > 0 && !isIpLiteral(base)) {
+            for (String prefix : REGION_PREFIXES) hosts.add(prefix + base);
+        }
+        return hosts;
+    }
+
+    /** True for IPv4 (digits and dots only) and IPv6 (contains a colon) addresses. */
+    static boolean isIpLiteral(String host) {
+        if (host.indexOf(':') >= 0) return true;
+        for (int i = 0; i < host.length(); i++) {
+            char c = host.charAt(i);
+            if (c != '.' && (c < '0' || c > '9')) return false;
+        }
+        return true;
+    }
 
     /**
      * @param address "host" or "host:port" (a bracketed IPv6 address is accepted too)
